@@ -70,6 +70,17 @@ class GetLoggerHandlersTest(unittest.TestCase):
         self.assertTrue(stream_handlers,
                         "expected at least one StreamHandler on the logger")
 
+    def test_repeated_calls_do_not_duplicate_handlers(self):
+        """Calling get_logger twice with the same name must not attach the
+        handlers again, otherwise every message is emitted twice."""
+        name = _unique_name()
+        first = get_logger(name)
+        handlers_after_first = list(first.handlers)
+        second = get_logger(name, level="DEBUG")
+        self.assertIs(first, second)
+        self.assertEqual(second.handlers, handlers_after_first)
+        self.assertEqual(second.level, logging.DEBUG)
+
 
 if __name__ == "__main__":
     unittest.main()
