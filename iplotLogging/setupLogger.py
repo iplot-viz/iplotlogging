@@ -80,9 +80,18 @@ def get_logger(logger_name, level=None) -> logging.Logger:
             level2 = format_level(level2_x)
 
     logger.setLevel(level2)
-    logger.addHandler(FileHandlerIplot.fhandler)
-    logger.addHandler(logging.StreamHandler(sys.stdout))
+    # get_logger may be called several times for the same name (logging
+    # caches loggers by name); only attach our handlers once so messages
+    # are not duplicated.
+    if FileHandlerIplot.fhandler not in logger.handlers:
+        logger.addHandler(FileHandlerIplot.fhandler)
+    if not any(isinstance(h, _StdoutHandler) for h in logger.handlers):
+        logger.addHandler(_StdoutHandler(sys.stdout))
     return logger
+
+
+class _StdoutHandler(logging.StreamHandler):
+    """Console handler added by get_logger, marked so it is added only once."""
 
 
 def delete_older_logs(logger):
