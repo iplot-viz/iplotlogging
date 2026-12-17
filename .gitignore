@@ -51,7 +51,7 @@ venv.bak/
 cython_debug/
 
 # Ide
-.vscode/
+.vscode
 
 # Coverage artifacts
 .coverage
@@ -59,3 +59,18 @@ cython_debug/
 coverage.xml
 htmlcov/
 .pytest_cache/
+
+# JetBrains IDE
+.idea
+
+# Local tool / shell config (also created as placeholders by sandboxed tools)
+.claude/
+.mcp.json
+.ripgreprc
+.gitconfig
+.gitmodules
+.bashrc
+.bash_profile
+.profile
+.zshrc
+.zprofile
